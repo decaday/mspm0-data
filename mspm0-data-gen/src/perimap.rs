@@ -12,7 +12,6 @@ pub static PERIMAP: RegexMap<&str> = RegexMap::new(&[
     (".*:opa", "v1"),
     (".*:tim", "v1"),
     (".*:adc", "v1"),
-    (".*:usbfs", "v1"),
     (".*:wwdt", "v1"),
     (".*:flashctl", "v1"),
     (".*:trng", "v1"),
@@ -25,6 +24,7 @@ pub static PERIMAP: RegexMap<&str> = RegexMap::new(&[
     ("mspm0g..1x:sysctl", "g351x_g151x"),
     // FIXME: When reference manual is updated for G511x/G518x, update this if needed.
     ("mspm0g5..x:sysctl", "g350x_g310x_g150x_g110x"),
+    ("mspm0g5..x:usbfs", "v1"),
     ("mspm0h321x:sysctl", "h321x"),
     ("mspm0l..0x:sysctl", "l110x_l130x_l134x"),
     ("mspm0l134x:sysctl", "l110x_l130x_l134x"),

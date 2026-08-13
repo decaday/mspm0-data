@@ -26,6 +26,7 @@ const GENERATE_PERIPHERALS: &[PeripheralType] = &[
     PeripheralType::Uart,
     PeripheralType::Usbfs,
     PeripheralType::Wwdt,
+    PeripheralType::Usbfs,
 ];
 
 pub fn generate(chip: &Chip, all_versions: &mut BTreeMap<String, BTreeSet<String>>) -> TokenStream {

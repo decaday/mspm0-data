@@ -107,10 +107,8 @@ transforms:
     to: FIFOSIZE
     main: TXSIZE
 
-  - !MergeEnums
+  - !DeleteEnums
     from: IDX(TX|RX)FIFOADD_ADDR
-    to: IDX_FIFOADD_ADDR
-    main: IDXTXFIFOADD_ADDR
 
   - !MergeEnums
     from: (TX|RX)CSRH_DMAMOD
@@ -129,8 +127,12 @@ transforms:
 
   - !DeleteEnums
     from: (CSR0L_TX|CSR0L_RX|TXCSRL_TX|RXCSRL_RX)RDY
+  - !RenameEnumVariants
+    enum: TYPE0_SPEED
+    from: UNUSED
+    to: DEFAULT
 
-  - !DeleteEnums
+  - !MergeEnums
     from: (RXTYPE|TXTYPE|TYPE0)_SPEED
     to: SPEED
     main: TXTYPE
@@ -196,15 +198,6 @@ transforms:
       bit_size: 8
       enum: PWREN_KEY
 
-  - !AddFields
-    fieldset: CLKCFG
-    fields:
-    - name: KEY
-      description: KEY to Allow State Change A9h = KEY to allow write access to this register
-      bit_offset: 24
-      bit_size: 8
-      enum: CLKCFG_KEY
-
   - !Add
     ir:
       enum/RESET_KEY:
@@ -217,11 +210,6 @@ transforms:
         variants:
           - name: KEY
             value: 38
-      enum/CLKCFG_KEY:
-        bit_size: 8
-        variants:
-          - name: KEY
-            value: 0xA9
 
   ## Cleanup
   - !Sort
